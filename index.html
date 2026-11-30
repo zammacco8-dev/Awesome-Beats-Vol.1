@@ -455,14 +455,14 @@
         }
 
         /* =========================================
-           BARRA 6 ICONE POP ANNI '90 MONOCROMATICHE
+           BARRA 7 ICONE POP ANNI '90 MONOCROMATICHE
            ========================================= */
         .pop90-social-bar {
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 5px;
             margin-top: 10px;
             padding: 0 2px;
         }
@@ -482,11 +482,13 @@
             box-shadow: 3px 3px 0px #8d9399, 0 6px 14px rgba(0, 0, 0, 0.85);
             transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
             position: relative;
+            cursor: pointer;
+            font-family: inherit;
         }
 
         .pop90-icon-btn svg {
-            width: 62%;
-            height: 62%;
+            width: 60%;
+            height: 60%;
             fill: currentColor;
             display: block;
         }
@@ -504,6 +506,82 @@
         .pop90-icon-btn:active {
             transform: translate(2px, 2px);
             box-shadow: 1px 1px 0px #8d9399;
+        }
+
+        /* =========================================
+           MODAL READ ME / INFORMAZIONI SUI BEAT
+           ========================================= */
+        .readme-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.84);
+            backdrop-filter: blur(3px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .readme-modal-backdrop.is-open {
+            display: flex;
+        }
+
+        .readme-modal-card {
+            width: 100%;
+            max-width: 640px;
+            max-height: 84vh;
+            background: #111316;
+            color: #e6e9ec;
+            border: 2px solid #d5dade;
+            border-radius: 6px;
+            box-shadow: 6px 6px 0px #8d9399, 0 24px 60px rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .readme-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: #1a1d22;
+            border-bottom: 1px solid #383d45;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            color: #e5b812;
+        }
+
+        .readme-modal-close {
+            background: #141619;
+            color: #e6e9ec;
+            border: 1.5px solid #d5dade;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.65rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .readme-modal-close:hover,
+        .readme-modal-close:focus-visible {
+            background: #e5b812;
+            color: #0b0c0e;
+            outline: none;
+        }
+
+        .readme-modal-body {
+            padding: 18px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.72rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            color: #dce1e6;
         }
 
         /* =========================================
@@ -715,7 +793,7 @@
             }
             .pop90-social-bar {
                 margin-top: 4px;
-                gap: 5px;
+                gap: 4px;
             }
             .tape-stack {
                 max-width: 100%;
@@ -872,7 +950,7 @@
 
     <div class="stage-wrapper">
 
-        <!-- COLONNA SINISTRA: WALKMAN + 6 ICONE POP ANNI '90 -->
+        <!-- COLONNA SINISTRA: WALKMAN + 7 ICONE POP ANNI '90 -->
         <div class="left-column">
             <!-- WALKMAN GRIGIO CON CASSETTA VERTICALE ROTANTE -->
             <div class="walkman-stage" id="walkmanUnit">
@@ -934,8 +1012,8 @@
                 </div>
             </div>
 
-            <!-- 6 ICONE MONOCROMATICHE POP ANNI '90 -->
-            <nav class="pop90-social-bar" aria-label="Collegamenti social e contatti">
+            <!-- 7 ICONE MONOCROMATICHE POP ANNI '90 (GIUSTIFICATE SOTTO IL WALKMAN) -->
+            <nav class="pop90-social-bar" aria-label="Collegamenti social, contatti e informazioni">
                 <!-- 1. Instagram -->
                 <a class="pop90-icon-btn" href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram (@zamakazedjay)">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -977,6 +1055,13 @@
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 3.2-8 5-8-5V18h16V7.2zM12 10.3l8-5H4l8 5z"/>
                     </svg>
                 </a>
+
+                <!-- 7. Libro / Read Me -->
+                <button type="button" class="pop90-icon-btn" id="openReadmeBtn" aria-label="Informazioni sui beat (Read Me)" title="Read Me // Info sui Beat">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 4H15a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21V4zm-10 3a3 3 0 0 0-3-3H3v12.5h6.5A2.5 2.5 0 0 1 12 19V7zm10 11.5h-6.5a1 1 0 0 0-1 1V20H21v-1.5zm-10.5 0H3V20h7.5v-.5a1 1 0 0 0-1-1z"/>
+                    </svg>
+                </button>
             </nav>
         </div>
 
@@ -1152,6 +1237,38 @@
 
     </div>
 
+    <!-- FINESTRA READ ME / INFORMAZIONI SUI BEAT -->
+    <div class="readme-modal-backdrop" id="readmeModal" role="dialog" aria-modal="true" aria-labelledby="readmeModalTitle">
+        <div class="readme-modal-card">
+            <div class="readme-modal-header">
+                <span id="readmeModalTitle">READ ME // INFORMAZIONI SUI BEAT</span>
+                <button type="button" class="readme-modal-close" id="closeReadmeBtn">CHIUDI [ESC]</button>
+            </div>
+            <div class="readme-modal-body" id="readmeModalBody">Tutti i beat presenti in questa cartella sono opere originali ed esclusive.
+
+PROPRIETÀ E COPYRIGHT:
+- Tutti i brani sono depositati e protetti da regolare certificato di copyright tramite Soundreef.
+- Ogni utilizzo non autorizzato, riproduzione, redistribuzione o commercializzazione senza licenza è severamente vietato dalla legge.
+
+PRODUZIONE E DETTAGLI TECNICI:
+- I beat sono stati interamente creati utilizzando controller MIDI e campioni estratti direttamente da vinili fisici.
+- Le tracce contenute in questa cartella sono attualmente solo mixate ed esportate (file stereo/pre-master).
+
+SERVIZI DISPONIBILI SU RICHIESTA:
+- Richiesta degli STEMS (tracce separate)
+- Master finale
+- Acquisto licenze e diritti d'uso (Exclusive / Lease)
+- Altre informazioni o collaborazioni
+
+CONTATTI:
+Per qualsiasi richiesta o ricevere la concessione o per negoziare i diritti d'uso, puoi contattarmi direttamente:
+WhatsApp: +39 380 6815558
+E-mail: zammacco8@gmail.com
+Instagram: zamakazedjay
+Basement Instagram: la_tana_di_zedjay</div>
+        </div>
+    </div>
+
     <!-- FOOTER COPYRIGHT -->
     <footer class="legal-footer">
         &copy; All beats are registered with Soundreef. All rights reserved. Zedjay2026.
@@ -1204,6 +1321,47 @@
         document.addEventListener('click', function(e) {
             if (!e.target.closest('.tape-stack')) {
                 closeAllTapes();
+            }
+        });
+
+        /* GESTIONE MODALE READ ME (PULSANTE LIBRO) */
+        const readmeModal = document.getElementById('readmeModal');
+        const openReadmeBtn = document.getElementById('openReadmeBtn');
+        const closeReadmeBtn = document.getElementById('closeReadmeBtn');
+
+        function openReadmeModal() {
+            readmeModal.classList.add('is-open');
+        }
+
+        function closeReadmeModal() {
+            readmeModal.classList.remove('is-open');
+        }
+
+        if (openReadmeBtn) {
+            openReadmeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                openReadmeModal();
+            });
+        }
+
+        if (closeReadmeBtn) {
+            closeReadmeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeReadmeModal();
+            });
+        }
+
+        if (readmeModal) {
+            readmeModal.addEventListener('click', function(e) {
+                if (e.target === readmeModal) {
+                    closeReadmeModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && readmeModal.classList.contains('is-open')) {
+                closeReadmeModal();
             }
         });
     </script>

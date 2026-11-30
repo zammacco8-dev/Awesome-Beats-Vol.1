@@ -30,37 +30,37 @@
         }
 
         /* =========================================
-           SCRITTA DI SFONDO GIGANTE SU DUE RIGHE
+           SFONDO INCORPORATO NEL CODICE (SVG POP-COMIC VIOLA/NERO)
+           CON SCURIMENTO E CHIAROSCURO INTERNO
            ========================================= */
-        .bg-typography {
+        .bg-artwork-layer {
             position: fixed;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: Arial, Helvetica, sans-serif;
-            font-weight: 900;
-            font-size: 19vw;
-            line-height: 0.85;
-            letter-spacing: -2px;
-            text-transform: uppercase;
+            inset: 0;
+            overflow: hidden;
             z-index: 0;
             pointer-events: none;
             user-select: none;
+            background-color: #050505;
         }
 
-        .bg-line {
-            color: rgba(255, 255, 255, 0.035);
-            text-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+        .bg-artwork-layer svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: brightness(0.46) contrast(1.32) saturate(0.88);
         }
 
-        .bg-line.red-cross::after {
-            content: '+';
-            color: rgba(255, 30, 20, 0.07);
-            margin-left: 5px;
+        .bg-chiaroscuro-vignette {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 46%, rgba(8, 6, 16, 0.05) 0%, rgba(5, 5, 5, 0.62) 56%, rgba(0, 0, 0, 0.96) 100%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(5, 5, 5, 0.14) 44%, rgba(0, 0, 0, 0.90) 100%),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(5, 5, 5, 0.08) 26%, rgba(5, 5, 5, 0.08) 74%, rgba(0, 0, 0, 0.78) 100%);
+            box-shadow: inset 0 0 175px 70px rgba(0, 0, 0, 0.95);
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
         }
 
         /* CONTENITORE PRINCIPALE (WALKMAN + CASSETTE) */
@@ -74,6 +74,17 @@
             position: relative;
             z-index: 2;
             margin: auto 0;
+        }
+
+        /* COLONNA SINISTRA: WALKMAN + BARRA SOCIAL */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 310px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 15;
         }
 
         /* =========================================
@@ -444,6 +455,58 @@
         }
 
         /* =========================================
+           BARRA 6 ICONE POP ANNI '90 MONOCROMATICHE
+           ========================================= */
+        .pop90-social-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 0 2px;
+        }
+
+        .pop90-icon-btn {
+            flex: 1 1 0;
+            aspect-ratio: 1 / 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #e6e9ec;
+            background: #141619;
+            border: 2px solid #d5dade;
+            border-radius: 5px;
+            box-shadow: 3px 3px 0px #8d9399, 0 6px 14px rgba(0, 0, 0, 0.85);
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+            position: relative;
+        }
+
+        .pop90-icon-btn svg {
+            width: 62%;
+            height: 62%;
+            fill: currentColor;
+            display: block;
+        }
+
+        .pop90-icon-btn:hover,
+        .pop90-icon-btn:focus-visible {
+            background: #e5b812;
+            color: #0b0c0e;
+            border-color: #ffffff;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #ffffff, 0 8px 18px rgba(0, 0, 0, 0.95);
+            outline: none;
+        }
+
+        .pop90-icon-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #8d9399;
+        }
+
+        /* =========================================
            PILA DI CASSETTE (DESTRA) - DESKTOP
            ========================================= */
         .tape-stack {
@@ -641,13 +704,18 @@
                 flex-direction: column;
                 gap: 14px;
             }
-            .walkman-stage {
-                height: 385px;
-                transform: scale(0.78);
-                transform-origin: center center;
+            .left-column {
+                width: calc(310px * 0.78);
+                max-width: 100%;
             }
-            .bg-typography {
-                font-size: 24vw;
+            .walkman-stage {
+                height: 382px;
+                transform: scale(0.78);
+                transform-origin: top center;
+            }
+            .pop90-social-bar {
+                margin-top: 4px;
+                gap: 5px;
             }
             .tape-stack {
                 max-width: 100%;
@@ -695,72 +763,221 @@
 </head>
 <body>
 
-    <!-- SCRITTA DI SFONDO -->
-    <div class="bg-typography">
-        <span class="bg-line">ZEDJAY</span>
-        <span class="bg-line red-cross">BEATZ</span>
+    <!-- SFONDO VETTORIALE INCORPORATO NELL'HTML (SENZA FILE ESTERNI) + CHIAROSCURO -->
+    <div class="bg-artwork-layer" aria-hidden="true">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Texture grana cartacea/analogica incorporata -->
+                <filter id="analogPaper" x="0%" y="0%" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="14" result="noise"/>
+                    <feColorMatrix type="matrix" values="
+                        0 0 0 0 0.9
+                        0 0 0 0 0.85
+                        0 0 0 0 1
+                        0 0 0 0.14 0" in="noise" result="coloredNoise"/>
+                    <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="textured"/>
+                    <feBlend mode="screen" in="SourceGraphic" in2="textured"/>
+                </filter>
+
+                <!-- Gradienti viola / magenta / bianco -->
+                <linearGradient id="boltGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#8b7ca8"/>
+                    <stop offset="28%" stop-color="#e5dff5"/>
+                    <stop offset="68%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#f3ecff"/>
+                </linearGradient>
+
+                <linearGradient id="violetMain" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#402496"/>
+                    <stop offset="55%" stop-color="#6938d8"/>
+                    <stop offset="100%" stop-color="#864cf0"/>
+                </linearGradient>
+
+                <linearGradient id="violetDeep" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#2c196e"/>
+                    <stop offset="60%" stop-color="#532cb8"/>
+                    <stop offset="100%" stop-color="#7642de"/>
+                </linearGradient>
+
+                <linearGradient id="magentaRay" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c3aa6"/>
+                    <stop offset="50%" stop-color="#c458d4"/>
+                    <stop offset="100%" stop-color="#ea7cf2"/>
+                </linearGradient>
+
+                <linearGradient id="magentaRayRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#6f3299"/>
+                    <stop offset="50%" stop-color="#ba50cc"/>
+                    <stop offset="100%" stop-color="#e879f0"/>
+                </linearGradient>
+
+                <linearGradient id="floorFade" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#09080d"/>
+                    <stop offset="40%" stop-color="#050507"/>
+                    <stop offset="100%" stop-color="#020203"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Base scura -->
+            <rect width="1600" height="1000" fill="#07070a"/>
+
+            <g filter="url(#analogPaper)">
+                <!-- Raggi laterali esterni viola scuro -->
+                <polygon points="760,720 -120,0 180,0" fill="url(#violetDeep)"/>
+                <polygon points="840,720 1420,0 1720,0" fill="url(#violetDeep)"/>
+
+                <!-- Raggi magenta larghi -->
+                <polygon points="755,720 -180,310 -120,0" fill="url(#magentaRay)"/>
+                <polygon points="845,720 1720,0 1780,310" fill="url(#magentaRayRight)"/>
+
+                <!-- Raggi viola intermedi -->
+                <polygon points="750,720 -180,530 -180,340" fill="url(#violetMain)"/>
+                <polygon points="850,720 1780,340 1780,530" fill="url(#violetMain)"/>
+
+                <!-- Raggi magenta bassi -->
+                <polygon points="745,720 -180,645 -180,565" fill="url(#magentaRay)"/>
+                <polygon points="855,720 1780,565 1780,645" fill="url(#magentaRayRight)"/>
+
+                <!-- Raggi centrali viola intorno al fulmine -->
+                <polygon points="775,720 225,0 595,0" fill="url(#violetMain)"/>
+                <polygon points="825,720 1005,0 1375,0" fill="url(#violetMain)"/>
+
+                <!-- Raggi esterni bassi -->
+                <polygon points="740,720 -180,715 -180,670" fill="url(#violetDeep)"/>
+                <polygon points="860,720 1780,670 1780,715" fill="url(#violetDeep)"/>
+
+                <!-- FULMINE CENTRALE BIANCO CON BORDO NERO NETTO -->
+                <polygon
+                    points="620,0 975,0 822,285 928,270 792,475 868,465 776,720 756,515 688,528 738,345 662,360"
+                    fill="url(#boltGrad)"
+                    stroke="#07070a"
+                    stroke-width="22"
+                    stroke-linejoin="miter"
+                />
+
+                <!-- Schegge nere pop-art nei raggi -->
+                <polygon points="1065,120 1135,88 1072,272" fill="#07070a"/>
+                <polygon points="348,475 432,512 405,548" fill="#07070a"/>
+                <polygon points="1182,482 1265,442 1212,515" fill="#07070a"/>
+                <polygon points="1298,378 1345,358 1315,402" fill="#07070a"/>
+
+                <!-- Orizzonte inferiore nero a V aperta -->
+                <polygon points="0,635 760,720 840,720 1600,635 1600,1000 0,1000" fill="url(#floorFade)"/>
+            </g>
+        </svg>
     </div>
+
+    <!-- OMBRA CHIAROSCURO VERSO L'INTERNO -->
+    <div class="bg-chiaroscuro-vignette" aria-hidden="true"></div>
 
     <div class="stage-wrapper">
 
-        <!-- WALKMAN GRIGIO CON CASSETTA VERTICALE ROTANTE -->
-        <div class="walkman-stage" id="walkmanUnit">
-            <div class="headphone-band"></div>
-            <div class="jack-cable"></div>
-            <div class="jack-plug"></div>
-            <div class="earpad left"></div>
-            <div class="earpad right"></div>
+        <!-- COLONNA SINISTRA: WALKMAN + 6 ICONE POP ANNI '90 -->
+        <div class="left-column">
+            <!-- WALKMAN GRIGIO CON CASSETTA VERTICALE ROTANTE -->
+            <div class="walkman-stage" id="walkmanUnit">
+                <div class="headphone-band"></div>
+                <div class="jack-cable"></div>
+                <div class="jack-plug"></div>
+                <div class="earpad left"></div>
+                <div class="earpad right"></div>
 
-            <div class="side-buttons">
-                <div class="side-btn"></div>
-                <div class="side-btn"></div>
-                <div class="side-btn small"></div>
-                <div class="side-btn small"></div>
-            </div>
-
-            <div class="walkman-body">
-                <div class="wm-top">
-                    <div class="wm-led-wrap">
-                        <span class="wm-led"></span>
-                        <span>HIP HOP CULTURE</span>
-                    </div>
-                    <div class="wm-brand">ZEDJAY <span class="wm-brand-sub">BEATZ</span></div>
+                <div class="side-buttons">
+                    <div class="side-btn"></div>
+                    <div class="side-btn"></div>
+                    <div class="side-btn small"></div>
+                    <div class="side-btn small"></div>
                 </div>
 
-                <div class="wm-tape-window">
-                    <div class="mini-cassette">
-                        <div class="mini-head-guard"></div>
-                        <div class="mini-label">
-                            <div class="mini-spools-area">
-                                <div class="mini-reel"></div>
-                                <div class="mini-tape-bridge"></div>
-                                <div class="mini-reel"></div>
+                <div class="walkman-body">
+                    <div class="wm-top">
+                        <div class="wm-led-wrap">
+                            <span class="wm-led"></span>
+                            <span>HIP HOP CULTURE</span>
+                        </div>
+                        <div class="wm-brand">ZEDJAY <span class="wm-brand-sub">BEATZ</span></div>
+                    </div>
+
+                    <div class="wm-tape-window">
+                        <div class="mini-cassette">
+                            <div class="mini-head-guard"></div>
+                            <div class="mini-label">
+                                <div class="mini-spools-area">
+                                    <div class="mini-reel"></div>
+                                    <div class="mini-tape-bridge"></div>
+                                    <div class="mini-reel"></div>
+                                </div>
+                                <div class="mini-handwriting-zone">
+                                    <span class="mini-label-text">awesome beats #1</span>
+                                </div>
+                                <div class="mini-label-stripe"></div>
                             </div>
-                            <div class="mini-handwriting-zone">
-                                <span class="mini-label-text">awesome beats #1</span>
-                            </div>
-                            <div class="mini-label-stripe"></div>
                         </div>
                     </div>
-                </div>
 
-                <div class="wm-bottom">
-                    <div class="wm-badge-row">
-                        <span class="wm-dolby">GOLDEN BEATS</span>
-                        <span style="font-size: 0.42rem; color: #cfd4d9; font-weight: bold;">MIX-MASTER/ZJ</span>
-                    </div>
+                    <div class="wm-bottom">
+                        <div class="wm-badge-row">
+                            <span class="wm-dolby">GOLDEN BEATS</span>
+                            <span style="font-size: 0.42rem; color: #cfd4d9; font-weight: bold;">MIX-MASTER/ZJ</span>
+                        </div>
 
-                    <div class="wm-mic-and-logo">
-                        <div class="wm-mic-dots"></div>
-                        <div class="wm-logo-block">
-                            <div class="wm-rec-label">Sampled And Produced In</div>
-                            <div class="wm-walkman-word">LA TANA</div>
+                        <div class="wm-mic-and-logo">
+                            <div class="wm-mic-dots"></div>
+                            <div class="wm-logo-block">
+                                <div class="wm-rec-label">Sampled And Produced In</div>
+                                <div class="wm-walkman-word">LA TANA</div>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="wm-base-cap"></div>
+                    <div class="wm-base-cap"></div>
+                </div>
             </div>
+
+            <!-- 6 ICONE MONOCROMATICHE POP ANNI '90 -->
+            <nav class="pop90-social-bar" aria-label="Collegamenti social e contatti">
+                <!-- 1. Instagram -->
+                <a class="pop90-icon-btn" href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram (@zamakazedjay)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                    </svg>
+                </a>
+
+                <!-- 2. YouTube -->
+                <a class="pop90-icon-btn" href="https://www.youtube.com/@zamakazedjay" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube (@zamakazedjay)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/>
+                    </svg>
+                </a>
+
+                <!-- 3. WhatsApp -->
+                <a class="pop90-icon-btn" href="https://wa.me/393806815558" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (+39 3806815558)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.19-4.94-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+                    </svg>
+                </a>
+
+                <!-- 4. SoundCloud -->
+                <a class="pop90-icon-btn" href="https://soundcloud.com/zedjaybeats" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud (soundcloud.com/zedjaybeats)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M17.5 11.2c-.3 0-.6.05-.9.14A4.7 4.7 0 0 0 12 7.2c-.3 0-.6.03-.9.08v9.72h6.4a2.9 2.9 0 0 0 0-5.8zM9.8 8.3c-.2.1-.4.25-.5.42v8.28h.5V8.3zm-1.8 1.5c-.2.2-.4.45-.5.72v6.48h.5V9.8zm-1.8 1.9c-.2.25-.35.55-.45.88v4.72h.45V11.7zm-1.7 1.7c-.15.3-.25.6-.3.92v2.68h.3V13.4zm-1.5 1.6c-.1.25-.15.5-.15.77v1.23h.15V15z"/>
+                    </svg>
+                </a>
+
+                <!-- 5. Facebook -->
+                <a class="pop90-icon-btn" href="https://www.facebook.com/share/16bFQh1QqJF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                    </svg>
+                </a>
+
+                <!-- 6. Email -->
+                <a class="pop90-icon-btn" href="mailto:zammacco8@gmail.com" aria-label="Email" title="Email (zammacco8@gmail.com)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 3.2-8 5-8-5V18h16V7.2zM12 10.3l8-5H4l8 5z"/>
+                    </svg>
+                </a>
+            </nav>
         </div>
 
         <!-- PILA DI CASSETTE (Collegate ai file audio/beat-XX.mp3) -->
@@ -993,4 +1210,3 @@
 
 </body>
 </html>
-

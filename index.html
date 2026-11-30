@@ -66,11 +66,11 @@
         /* CONTENITORE PRINCIPALE (WALKMAN + CASSETTE) */
         .stage-wrapper {
             width: 100%;
-            max-width: 920px;
+            max-width: 980px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 60px;
+            gap: 50px;
             position: relative;
             z-index: 2;
             margin: auto 0;
@@ -448,7 +448,7 @@
            ========================================= */
         .tape-stack {
             width: 100%;
-            max-width: 370px;
+            max-width: 520px;
             display: flex;
             flex-direction: column;
             gap: 5px;
@@ -548,17 +548,32 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             padding: 0 12px;
             position: relative;
             font-family: 'Courier New', Courier, monospace;
         }
 
         .brand-sigla {
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             font-weight: 900;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
             white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .beat-center-title {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .tech-marks {
@@ -569,6 +584,8 @@
             font-weight: bold;
             letter-spacing: 0.8px;
             opacity: 0.9;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .dolby-box {
@@ -579,7 +596,7 @@
         }
 
         /* 15 STILI CROMATICI CASSETTE */
-        .t-01 .spine-inner { background: linear-gradient(90deg, #e5b812 0%, #e5b812 27%, #141414 27%, #141414 100%); color: #e5b812; }
+        .t-01 .spine-inner { background: linear-gradient(90deg, #e5b812 0%, #e5b812 20%, #141414 20%, #141414 100%); color: #e5b812; }
         .t-01 .brand-sigla { color: #111111; }
         .t-01 .brand-sigla .num-01 { color: #e5b812; margin-left: 4px; }
         .t-02 .spine-inner { background: linear-gradient(180deg, #3a3a3a 0%, #1f1f1f 100%); color: #e0e0e0; border-top: 2px solid #777; border-bottom: 2px solid #777; }
@@ -587,14 +604,14 @@
         .t-04 .spine-inner { background: #e8e6df; color: #111111; }
         .t-05 .spine-inner { background: linear-gradient(90deg, #181818 0%, #181818 16%, #683085 16%, #683085 100%); color: #ffffff; }
         .t-06 .spine-inner { background: #d9ccb4; color: #222222; }
-        .t-07 .spine-inner { background: linear-gradient(90deg, #d93872 0%, #d93872 30%, #f0c419 30%, #f0c419 34%, #d93872 34%, #d93872 100%); color: #111; }
+        .t-07 .spine-inner { background: linear-gradient(90deg, #d93872 0%, #d93872 24%, #f0c419 24%, #f0c419 27%, #d93872 27%, #d93872 100%); color: #111; }
         .t-08 .spine-inner { background: #111111; color: #888888; border: 1px solid #333; }
         .t-09 .spine-inner { background: repeating-radial-gradient(#333 0 0.0002%, #999 0 0.0004%) 50% 0/2000px 2000px; color: #000; }
-        .t-10 .spine-inner { background: linear-gradient(90deg, #b83223 0%, #b83223 78%, #1a1a1a 78%, #1a1a1a 100%); color: #f4e8d1; }
+        .t-10 .spine-inner { background: linear-gradient(90deg, #b83223 0%, #b83223 82%, #1a1a1a 82%, #1a1a1a 100%); color: #f4e8d1; }
         .t-11 .spine-inner { background: linear-gradient(180deg, #4f5e42 0%, #384230 100%); color: #d6e0cc; }
         .t-12 .spine-inner { background: repeating-linear-gradient(0deg, #f0ebd8, #f0ebd8 8px, #dfd5bc 8px, #dfd5bc 9px); color: #2b2620; }
         .t-13 .spine-inner { background: #0c1829; color: #c29b2e; border-top: 2px solid #c29b2e; }
-        .t-14 .spine-inner { background: linear-gradient(90deg, #a6a6a6 0%, #a6a6a6 82%, #c92a12 82%, #c92a12 100%); color: #111; }
+        .t-14 .spine-inner { background: linear-gradient(90deg, #a6a6a6 0%, #a6a6a6 84%, #c92a12 84%, #c92a12 100%); color: #111; }
         .t-15 .spine-inner { background: linear-gradient(180deg, #141414 0%, #141414 60%, #d94b00 60%, #d94b00 80%, #ffab00 80%, #ffab00 100%); color: #ffffff; }
 
         /* =========================================
@@ -635,6 +652,11 @@
             .tape-stack {
                 max-width: 100%;
                 gap: 6px;
+            }
+            .brand-sigla,
+            .beat-center-title {
+                font-size: 0.54rem;
+                letter-spacing: 0.6px;
             }
             .tape-row {
                 height: auto;
@@ -748,6 +770,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ<span class="num-01">// 01</span></span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>C-60</span></div>
                     </div>
                 </div>
@@ -758,6 +781,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 02</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>CrO₂</span></div>
                     </div>
                 </div>
@@ -768,6 +792,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 03</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>METAL</span></div>
                     </div>
                 </div>
@@ -778,6 +803,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 04</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>TYPE I</span></div>
                     </div>
                 </div>
@@ -788,6 +814,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 05</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>C-90</span></div>
                     </div>
                 </div>
@@ -798,6 +825,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 06</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>STEREO</span></div>
                     </div>
                 </div>
@@ -808,6 +836,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 07</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>HX PRO</span></div>
                     </div>
                 </div>
@@ -818,6 +847,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 08</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>MASTER</span></div>
                     </div>
                 </div>
@@ -828,6 +858,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 09</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>70µs</span></div>
                     </div>
                 </div>
@@ -838,6 +869,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 10</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>120µs</span></div>
                     </div>
                 </div>
@@ -848,6 +880,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 11</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>TYPE II</span></div>
                     </div>
                 </div>
@@ -858,6 +891,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 12</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>STUDIO</span></div>
                     </div>
                 </div>
@@ -868,6 +902,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 13</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>HIGH BIAS</span></div>
                     </div>
                 </div>
@@ -878,6 +913,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 14</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>ARCHIVE</span></div>
                     </div>
                 </div>
@@ -888,6 +924,7 @@
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 15</span>
+                        <span class="beat-center-title">TITOLO BEAT QUI</span>
                         <div class="tech-marks"><span class="dolby-box">DO</span><span>LIMITED</span></div>
                     </div>
                 </div>
@@ -956,3 +993,4 @@
 
 </body>
 </html>
+```[cite: 2, 3]

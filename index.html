@@ -30,8 +30,8 @@
         }
 
         /* =========================================
-           SFONDO IMMAGINE (image_fb0b89.jpg)
-           SENZA VIGNETTA NERA E SENZA OSCURAMENTO
+           SFONDO INCORPORATO NEL CODICE (SVG POP-COMIC VIOLA/NERO)
+           CON SCURIMENTO E CHIAROSCURO INTERNO
            ========================================= */
         .bg-artwork-layer {
             position: fixed;
@@ -43,13 +43,24 @@
             background-color: #050505;
         }
 
-        .bg-artwork-layer img {
+        .bg-artwork-layer svg {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center;
             display: block;
-            filter: none;
+            filter: brightness(0.46) contrast(1.32) saturate(0.88);
+        }
+
+        .bg-chiaroscuro-vignette {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 46%, rgba(8, 6, 16, 0.05) 0%, rgba(5, 5, 5, 0.62) 56%, rgba(0, 0, 0, 0.96) 100%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(5, 5, 5, 0.14) 44%, rgba(0, 0, 0, 0.90) 100%),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(5, 5, 5, 0.08) 26%, rgba(5, 5, 5, 0.08) 74%, rgba(0, 0, 0, 0.78) 100%);
+            box-shadow: inset 0 0 175px 70px rgba(0, 0, 0, 0.95);
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
         }
 
         /* CONTENITORE PRINCIPALE (WALKMAN + CASSETTE) */
@@ -830,10 +841,112 @@
 </head>
 <body>
 
-    <!-- SFONDO IMMAGINE (image_fb0b89.jpg) -->
+    <!-- SFONDO VETTORIALE INCORPORATO NELL'HTML (SENZA FILE ESTERNI) + CHIAROSCURO -->
     <div class="bg-artwork-layer" aria-hidden="true">
-        <img src="./image_fb0b89.jpg" alt="">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Texture grana cartacea/analogica incorporata -->
+                <filter id="analogPaper" x="0%" y="0%" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="14" result="noise"/>
+                    <feColorMatrix type="matrix" values="
+                        0 0 0 0 0.9
+                        0 0 0 0 0.85
+                        0 0 0 0 1
+                        0 0 0 0.14 0" in="noise" result="coloredNoise"/>
+                    <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="textured"/>
+                    <feBlend mode="screen" in="SourceGraphic" in2="textured"/>
+                </filter>
+
+                <!-- Gradienti viola / magenta / bianco -->
+                <linearGradient id="boltGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#8b7ca8"/>
+                    <stop offset="28%" stop-color="#e5dff5"/>
+                    <stop offset="68%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#f3ecff"/>
+                </linearGradient>
+
+                <linearGradient id="violetMain" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#402496"/>
+                    <stop offset="55%" stop-color="#6938d8"/>
+                    <stop offset="100%" stop-color="#864cf0"/>
+                </linearGradient>
+
+                <linearGradient id="violetDeep" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#2c196e"/>
+                    <stop offset="60%" stop-color="#532cb8"/>
+                    <stop offset="100%" stop-color="#7642de"/>
+                </linearGradient>
+
+                <linearGradient id="magentaRay" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c3aa6"/>
+                    <stop offset="50%" stop-color="#c458d4"/>
+                    <stop offset="100%" stop-color="#ea7cf2"/>
+                </linearGradient>
+
+                <linearGradient id="magentaRayRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#6f3299"/>
+                    <stop offset="50%" stop-color="#ba50cc"/>
+                    <stop offset="100%" stop-color="#e879f0"/>
+                </linearGradient>
+
+                <linearGradient id="floorFade" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#09080d"/>
+                    <stop offset="40%" stop-color="#050507"/>
+                    <stop offset="100%" stop-color="#020203"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Base scura -->
+            <rect width="1600" height="1000" fill="#07070a"/>
+
+            <g filter="url(#analogPaper)">
+                <!-- Raggi laterali esterni viola scuro -->
+                <polygon points="760,720 -120,0 180,0" fill="url(#violetDeep)"/>
+                <polygon points="840,720 1420,0 1720,0" fill="url(#violetDeep)"/>
+
+                <!-- Raggi magenta larghi -->
+                <polygon points="755,720 -180,310 -120,0" fill="url(#magentaRay)"/>
+                <polygon points="845,720 1720,0 1780,310" fill="url(#magentaRayRight)"/>
+
+                <!-- Raggi viola intermedi -->
+                <polygon points="750,720 -180,530 -180,340" fill="url(#violetMain)"/>
+                <polygon points="850,720 1780,340 1780,530" fill="url(#violetMain)"/>
+
+                <!-- Raggi magenta bassi -->
+                <polygon points="745,720 -180,645 -180,565" fill="url(#magentaRay)"/>
+                <polygon points="855,720 1780,565 1780,645" fill="url(#magentaRayRight)"/>
+
+                <!-- Raggi centrali viola intorno al fulmine -->
+                <polygon points="775,720 225,0 595,0" fill="url(#violetMain)"/>
+                <polygon points="825,720 1005,0 1375,0" fill="url(#violetMain)"/>
+
+                <!-- Raggi esterni bassi -->
+                <polygon points="740,720 -180,715 -180,670" fill="url(#violetDeep)"/>
+                <polygon points="860,720 1780,670 1780,715" fill="url(#violetDeep)"/>
+
+                <!-- FULMINE CENTRALE BIANCO CON BORDO NERO NETTO -->
+                <polygon
+                    points="620,0 975,0 822,285 928,270 792,475 868,465 776,720 756,515 688,528 738,345 662,360"
+                    fill="url(#boltGrad)"
+                    stroke="#07070a"
+                    stroke-width="22"
+                    stroke-linejoin="miter"
+                />
+
+                <!-- Schegge nere pop-art nei raggi -->
+                <polygon points="1065,120 1135,88 1072,272" fill="#07070a"/>
+                <polygon points="348,475 432,512 405,548" fill="#07070a"/>
+                <polygon points="1182,482 1265,442 1212,515" fill="#07070a"/>
+                <polygon points="1298,378 1345,358 1315,402" fill="#07070a"/>
+
+                <!-- Orizzonte inferiore nero a V aperta -->
+                <polygon points="0,635 760,720 840,720 1600,635 1600,1000 0,1000" fill="url(#floorFade)"/>
+            </g>
+        </svg>
     </div>
+
+    <!-- OMBRA CHIAROSCURO VERSO L'INTERNO -->
+    <div class="bg-chiaroscuro-vignette" aria-hidden="true"></div>
 
     <div class="stage-wrapper">
 

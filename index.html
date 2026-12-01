@@ -82,7 +82,7 @@
             margin: auto 0;
         }
 
-        /* COLONNA SINISTRA: SCRITTA + WALKMAN + OROLOGIO + PULSANTI */
+        /* COLONNA SINISTRA: SCRITTA + WALKMAN + OROLOGIO + DISPLAY PLAY + PULSANTI */
         .left-column {
             display: flex;
             flex-direction: column;
@@ -109,7 +109,7 @@
         }
 
         /* =========================================
-           WALKMAN GRIGIO CON CASSETTA VERTICALE
+           WALKMAN SCURO CON CASSETTA VERTICALE
            ========================================= */
         .walkman-stage {
             position: relative;
@@ -128,10 +128,10 @@
             top: 8px;
             width: 290px;
             height: 360px;
-            border: 4px solid #b8bec4;
+            border: 4px solid #8c9298;
             border-bottom: none;
             border-radius: 155px 155px 40px 40px;
-            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.8), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.85), inset 0 2px 3px rgba(255, 255, 255, 0.35);
             z-index: 1;
         }
 
@@ -141,11 +141,11 @@
             left: 102px;
             width: 100px;
             height: 75px;
-            border: 5px solid #181818;
+            border: 5px solid #141414;
             border-bottom: none;
             border-radius: 60px 60px 0 0;
             z-index: 2;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.8);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.85);
         }
 
         .jack-plug {
@@ -154,7 +154,7 @@
             left: 198px;
             width: 13px;
             height: 28px;
-            background: linear-gradient(90deg, #111, #333, #111);
+            background: linear-gradient(90deg, #0d0d0d, #262626, #0d0d0d);
             border-radius: 2px 2px 0 0;
             z-index: 3;
         }
@@ -165,8 +165,8 @@
             width: 56px;
             height: 90px;
             border-radius: 30px;
-            background: radial-gradient(circle at 35% 35%, #55595e 0%, #2b2e33 70%, #181a1d 100%);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.9), inset 0 2px 6px rgba(255, 255, 255, 0.15);
+            background: radial-gradient(circle at 35% 35%, #3d4146 0%, #1d2024 70%, #101214 100%);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.95), inset 0 2px 6px rgba(255, 255, 255, 0.1);
             z-index: 4;
         }
 
@@ -186,10 +186,10 @@
         .side-btn {
             width: 12px;
             height: 36px;
-            background: linear-gradient(90deg, #9ca2a8, #e1e5e8);
+            background: linear-gradient(90deg, #63686e, #9ca2a8);
             border-radius: 3px 0 0 3px;
-            border: 1px solid #444;
-            box-shadow: -2px 2px 5px rgba(0,0,0,0.8);
+            border: 1px solid #2b2e33;
+            box-shadow: -2px 2px 5px rgba(0,0,0,0.85);
         }
         .side-btn.small { height: 20px; }
 
@@ -198,13 +198,13 @@
             width: 200px;
             height: 345px;
             margin-top: 44px;
-            background: linear-gradient(135deg, #8d9399 0%, #6c7278 45%, #54595e 100%);
+            background: linear-gradient(135deg, #4b5056 0%, #34383d 45%, #23262a 100%);
             border-radius: 6px;
-            border-top: 2px solid #cfd4d9;
-            border-left: 2px solid #b0b6bc;
-            border-right: 2px solid #3a3e42;
-            border-bottom: 4px solid #222528;
-            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.95), inset 0 0 18px rgba(0, 0, 0, 0.35);
+            border-top: 2px solid #7d838a;
+            border-left: 2px solid #63686e;
+            border-right: 2px solid #1b1e21;
+            border-bottom: 4px solid #101214;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.96), inset 0 0 22px rgba(0, 0, 0, 0.55);
             z-index: 5;
             overflow: hidden;
             display: flex;
@@ -216,7 +216,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);
+            background: repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
         }
 
         .wm-top {
@@ -232,7 +232,7 @@
             gap: 4px;
             font-size: 0.42rem;
             letter-spacing: 0.8px;
-            color: #d0d5da;
+            color: #c2c7cc;
             font-weight: bold;
         }
 
@@ -241,7 +241,7 @@
             height: 7px;
             border-radius: 50%;
             background: #2b1111;
-            border: 1px solid #222;
+            border: 1px solid #181818;
             transition: all 0.3s ease;
         }
 
@@ -255,7 +255,7 @@
             font-weight: 900;
             font-size: 0.88rem;
             letter-spacing: 1.5px;
-            color: #f2f4f7;
+            color: #eceff2;
             display: flex;
             align-items: baseline;
             gap: 4px;
@@ -266,7 +266,7 @@
             font-size: 0.46rem;
             font-weight: 700;
             letter-spacing: 1px;
-            color: #d5dade;
+            color: #c5cacf;
         }
 
         .wm-tape-window {
@@ -274,10 +274,10 @@
             width: 126px;
             height: 192px;
             margin: 0 auto;
-            background: #0b0c0e;
-            border: 3px solid #2c2f33;
+            background: #090a0c;
+            border: 3px solid #1e2124;
             border-radius: 5px;
-            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.98), 0 1px 0 rgba(255, 255, 255, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -288,7 +288,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%);
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 45%);
             z-index: 6;
         }
 
@@ -442,12 +442,12 @@
         }
 
         .wm-dolby {
-            border: 1px solid #d5dade;
+            border: 1px solid #b8bec4;
             padding: 1px 4px;
             font-size: 0.42rem;
-            color: #eef2f5;
+            color: #e4e8ec;
             font-weight: bold;
-            background: rgba(0,0,0,0.25);
+            background: rgba(0,0,0,0.35);
         }
 
         .wm-mic-and-logo {
@@ -459,54 +459,104 @@
         .wm-mic-dots {
             width: 26px;
             height: 26px;
-            background-image: radial-gradient(#25282b 1.2px, transparent 1.2px);
+            background-image: radial-gradient(#141618 1.2px, transparent 1.2px);
             background-size: 5px 5px;
-            opacity: 0.85;
+            opacity: 0.9;
         }
 
         .wm-logo-block { text-align: right; }
-        .wm-rec-label { font-size: 0.44rem; font-weight: 700; letter-spacing: 1.2px; color: #dce1e6; }
+        .wm-rec-label { font-size: 0.44rem; font-weight: 700; letter-spacing: 1.2px; color: #cfd4d9; }
         .wm-walkman-word { font-family: Arial, Helvetica, sans-serif; font-size: 1.05rem; font-weight: 900; letter-spacing: 1.5px; color: #ffffff; line-height: 1; text-transform: uppercase; }
 
         .wm-base-cap {
             height: 18px;
-            background: linear-gradient(180deg, #1b1d1f 0%, #0d0e0f 100%);
-            border-top: 2px solid #b5bbc0;
+            background: linear-gradient(180deg, #141618 0%, #090a0b 100%);
+            border-top: 2px solid #7d838a;
             width: 100%;
         }
 
         /* =========================================
-           OROLOGIO DIGITALE AM/PM (LARGO QUANTO IL CORPO DEL WALKMAN = 200px)
+           OROLOGIO DIGITALE AM/PM (SENZA CONTORNO, FONT CASSETTA, PIÙ GRANDE)
            ========================================= */
         .digital-clock-box {
             width: 200px;
-            height: 28px;
+            height: 30px;
             margin-top: 6px;
-            background: #0d0e10;
-            border: 2px solid #d5dade;
-            border-radius: 4px;
-            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.95), 2px 2px 0px #8d9399;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 7px;
             font-family: 'Courier New', Courier, monospace;
             color: #ffffff;
             font-weight: 900;
-            letter-spacing: 1.1px;
+            letter-spacing: 1.2px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
             user-select: none;
         }
 
         .clock-time {
-            font-size: 0.78rem;
+            font-size: 0.95rem;
+            font-weight: 900;
             color: #ffffff;
         }
 
         .clock-ampm {
-            font-size: 0.64rem;
+            font-size: 0.78rem;
+            font-weight: 900;
             color: #ffffff;
-            border-left: 1px solid rgba(255, 255, 255, 0.35);
-            padding-left: 6px;
+            border-left: 1px solid rgba(255, 255, 255, 0.45);
+            padding-left: 7px;
+        }
+
+        /* =========================================
+           DISPLAY SCORREVOLE BEAT IN PLAY (SENZA CONTORNO, LARGO 200px, FONT CASSETTA BIANCO)
+           ========================================= */
+        .now-playing-ticker {
+            width: 200px;
+            height: 22px;
+            margin-top: 2px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            user-select: none;
+        }
+
+        .now-playing-ticker.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .now-playing-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.66rem;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+            animation: marqueeLeftToRight 9s linear infinite;
+            will-change: transform;
+        }
+
+        @keyframes marqueeLeftToRight {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(200px);
+            }
         }
 
         /* =========================================
@@ -867,8 +917,26 @@
                 transform-origin: top center;
             }
             .digital-clock-box,
+            .now-playing-ticker,
             .tape-buttons-grid {
                 width: calc(200px * 0.78);
+            }
+            .clock-time {
+                font-size: 0.82rem;
+            }
+            .clock-ampm {
+                font-size: 0.68rem;
+            }
+            .now-playing-marquee {
+                font-size: 0.56rem;
+            }
+            @keyframes marqueeLeftToRight {
+                0% {
+                    transform: translateX(-100%);
+                }
+                100% {
+                    transform: translateX(156px);
+                }
             }
             .tape-stack {
                 max-width: 100%;
@@ -1025,11 +1093,11 @@
 
     <div class="stage-wrapper">
 
-        <!-- COLONNA SINISTRA: SCRITTA + WALKMAN + OROLOGIO AM/PM + 8 PULSANTI CASSETTA -->
+        <!-- COLONNA SINISTRA: SCRITTA + WALKMAN + OROLOGIO AM/PM + DISPLAY SCORREVOLE + 8 PULSANTI CASSETTA -->
         <div class="left-column">
             <p class="walkman-top-prompt">Fai tap sulla cassetta del beat che vuoi ascoltare e premi play</p>
 
-            <!-- WALKMAN GRIGIO CON CASSETTA VERTICALE ROTANTE -->
+            <!-- WALKMAN SCURO CON CASSETTA VERTICALE ROTANTE -->
             <div class="walkman-stage" id="walkmanUnit">
                 <div class="headphone-band"></div>
                 <div class="jack-cable"></div>
@@ -1089,10 +1157,15 @@
                 </div>
             </div>
 
-            <!-- OROLOGIO DIGITALE AM/PM (LARGO QUANTO IL CORPO DEL WALKMAN) -->
+            <!-- OROLOGIO DIGITALE AM/PM (SENZA CONTORNO, FONT CASSETTA, PIÙ GRANDE) -->
             <div class="digital-clock-box" id="digitalClock" aria-label="Orologio digitale AM PM">
                 <span class="clock-time" id="clockTime">--:--:--</span>
                 <span class="clock-ampm" id="clockAmPm">AM</span>
+            </div>
+
+            <!-- DISPLAY SCORREVOLE BEAT IN PLAY (SENZA CONTORNO, DA SINISTRA A DESTRA) -->
+            <div class="now-playing-ticker" id="nowPlayingTicker" aria-live="polite">
+                <span class="now-playing-marquee" id="nowPlayingMarquee"></span>
             </div>
 
             <!-- 8 PULSANTI TESTUALI STILE CASSETTA (4 SOPRA + 4 SOTTO) -->
@@ -1105,14 +1178,14 @@
                 <a class="cassette-key-btn ck-05" href="https://www.facebook.com/share/16bFQh1QqJF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook">FB</a>
                 <a class="cassette-key-btn ck-06" href="mailto:zammacco8@gmail.com" title="Email (zammacco8@gmail.com)">MAIL</a>
                 <button type="button" class="cassette-key-btn ck-07" id="openReadmeBtn" title="Read Me // Info sui Beat">INFO</button>
-                <a class="cassette-key-btn ck-08" href="download/Zedjay_Beatz_Vol1.zip" download="Zedjay_Beatz_Vol1.zip" title="Scarica file dalla cartella download/ su GitHub">DL PACK</a>
+                <button type="button" class="cassette-key-btn ck-08" id="downloadPackBtn" data-download-url="download/Zedjay_Beatz_Vol1.zip" data-download-name="Zedjay_Beatz_Vol1.zip" title="Scarica file dalla cartella download/ su GitHub">DL PACK</button>
             </nav>
         </div>
 
         <!-- PILA DI CASSETTE (Collegate ai file audio/beat-XX.mp3) -->
         <div class="tape-stack" id="tapeStack">
 
-            <div class="tape-row t-01" role="button" tabindex="0" data-audio="audio/beat-01.mp3">
+            <div class="tape-row t-01" role="button" tabindex="0" data-beat-num="01" data-audio="audio/beat-01.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ<span class="num-01">// 01</span></span>
@@ -1123,7 +1196,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-02" role="button" tabindex="0" data-audio="audio/beat-02.mp3">
+            <div class="tape-row t-02" role="button" tabindex="0" data-beat-num="02" data-audio="audio/beat-02.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 02</span>
@@ -1134,7 +1207,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-03" role="button" tabindex="0" data-audio="audio/beat-03.mp3">
+            <div class="tape-row t-03" role="button" tabindex="0" data-beat-num="03" data-audio="audio/beat-03.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 03</span>
@@ -1145,7 +1218,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-04" role="button" tabindex="0" data-audio="audio/beat-04.mp3">
+            <div class="tape-row t-04" role="button" tabindex="0" data-beat-num="04" data-audio="audio/beat-04.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 04</span>
@@ -1156,7 +1229,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-05" role="button" tabindex="0" data-audio="audio/beat-05.mp3">
+            <div class="tape-row t-05" role="button" tabindex="0" data-beat-num="05" data-audio="audio/beat-05.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 05</span>
@@ -1167,7 +1240,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-06" role="button" tabindex="0" data-audio="audio/beat-06.mp3">
+            <div class="tape-row t-06" role="button" tabindex="0" data-beat-num="06" data-audio="audio/beat-06.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 06</span>
@@ -1178,7 +1251,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-07" role="button" tabindex="0" data-audio="audio/beat-07.mp3">
+            <div class="tape-row t-07" role="button" tabindex="0" data-beat-num="07" data-audio="audio/beat-07.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 07</span>
@@ -1189,7 +1262,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-08" role="button" tabindex="0" data-audio="audio/beat-08.mp3">
+            <div class="tape-row t-08" role="button" tabindex="0" data-beat-num="08" data-audio="audio/beat-08.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 08</span>
@@ -1200,7 +1273,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-09" role="button" tabindex="0" data-audio="audio/beat-09.mp3">
+            <div class="tape-row t-09" role="button" tabindex="0" data-beat-num="09" data-audio="audio/beat-09.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 09</span>
@@ -1211,7 +1284,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-10" role="button" tabindex="0" data-audio="audio/beat-10.mp3">
+            <div class="tape-row t-10" role="button" tabindex="0" data-beat-num="10" data-audio="audio/beat-10.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 10</span>
@@ -1222,7 +1295,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-11" role="button" tabindex="0" data-audio="audio/beat-11.mp3">
+            <div class="tape-row t-11" role="button" tabindex="0" data-beat-num="11" data-audio="audio/beat-11.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 11</span>
@@ -1233,7 +1306,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-12" role="button" tabindex="0" data-audio="audio/beat-12.mp3">
+            <div class="tape-row t-12" role="button" tabindex="0" data-beat-num="12" data-audio="audio/beat-12.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 12</span>
@@ -1244,7 +1317,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-13" role="button" tabindex="0" data-audio="audio/beat-13.mp3">
+            <div class="tape-row t-13" role="button" tabindex="0" data-beat-num="13" data-audio="audio/beat-13.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 13</span>
@@ -1255,7 +1328,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-14" role="button" tabindex="0" data-audio="audio/beat-14.mp3">
+            <div class="tape-row t-14" role="button" tabindex="0" data-beat-num="14" data-audio="audio/beat-14.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 14</span>
@@ -1266,7 +1339,7 @@
                 <div class="tape-drawer"><div class="audio-slot"></div></div>
             </div>
 
-            <div class="tape-row t-15" role="button" tabindex="0" data-audio="audio/beat-15.mp3">
+            <div class="tape-row t-15" role="button" tabindex="0" data-beat-num="15" data-audio="audio/beat-15.mp3">
                 <div class="cassette-spine">
                     <div class="spine-inner">
                         <span class="brand-sigla">ZEDJAY BEATZ // 15</span>
@@ -1338,8 +1411,66 @@ Basement Instagram: la_tana_di_zedjay</div>
         updateDigitalClock();
         setInterval(updateDigitalClock, 1000);
 
+        /* DISPLAY SCORREVOLE BEAT IN PLAY (NUMERO + TITOLO + CONTO ALLA ROVESCIA) */
+        const nowPlayingTicker = document.getElementById('nowPlayingTicker');
+        const nowPlayingMarquee = document.getElementById('nowPlayingMarquee');
+        let activeAudioEl = null;
+        let activeBeatNum = '';
+        let activeTrackTitle = '';
+        let lastTickerText = '';
+
+        function formatCountdown(sec) {
+            if (!isFinite(sec) || sec < 0) return '--:--';
+            const total = Math.ceil(sec);
+            const mins = Math.floor(total / 60);
+            const remSec = total % 60;
+            return `-${String(mins).padStart(2, '0')}:${String(remSec).padStart(2, '0')}`;
+        }
+
+        function refreshNowPlayingTicker() {
+            if (!activeAudioEl || activeAudioEl.paused || activeAudioEl.ended) {
+                nowPlayingTicker.classList.remove('is-active');
+                nowPlayingMarquee.textContent = '';
+                lastTickerText = '';
+                return;
+            }
+            const countdown = (isFinite(activeAudioEl.duration) && activeAudioEl.duration > 0)
+                ? formatCountdown(activeAudioEl.duration - activeAudioEl.currentTime)
+                : '--:--';
+            const fullText = `BEAT #${activeBeatNum} // ${activeTrackTitle} // ${countdown}`;
+            if (fullText !== lastTickerText) {
+                nowPlayingMarquee.textContent = fullText;
+                lastTickerText = fullText;
+            }
+            nowPlayingTicker.classList.add('is-active');
+        }
+
+        function bindAudioEvents(audioEl, beatNum, titleText) {
+            const onUpdate = () => {
+                if (activeAudioEl === audioEl) {
+                    const isPlaying = !audioEl.paused && !audioEl.ended;
+                    document.getElementById('walkmanUnit').classList.toggle('is-playing', isPlaying);
+                    refreshNowPlayingTicker();
+                }
+            };
+            audioEl.addEventListener('play', () => {
+                activeAudioEl = audioEl;
+                activeBeatNum = beatNum;
+                activeTrackTitle = titleText;
+                onUpdate();
+            });
+            audioEl.addEventListener('pause', onUpdate);
+            audioEl.addEventListener('ended', onUpdate);
+            audioEl.addEventListener('timeupdate', onUpdate);
+            audioEl.addEventListener('loadedmetadata', onUpdate);
+        }
+
         /* GESTIONE CASSETTE E AUDIO */
         function closeAllTapes() {
+            activeAudioEl = null;
+            activeBeatNum = '';
+            activeTrackTitle = '';
+            refreshNowPlayingTicker();
             document.querySelectorAll('audio').forEach(audio => {
                 audio.pause();
                 audio.currentTime = 0;
@@ -1356,18 +1487,29 @@ Basement Instagram: la_tana_di_zedjay</div>
 
             if (!wasPulled) {
                 row.classList.add('is-pulled');
-                
+
+                const beatNum = row.getAttribute('data-beat-num') || '01';
+                const titleEl = row.querySelector('.beat-center-title');
+                const titleText = titleEl ? titleEl.textContent.trim() : 'BEAT';
                 const audioUrl = row.getAttribute('data-audio');
                 const slot = row.querySelector('.audio-slot');
-                
+
                 if (audioUrl && audioUrl.trim() !== '') {
                     if (!slot.hasChildNodes()) {
                         slot.innerHTML = `<audio controls preload="none"><source src="${audioUrl.trim()}" type="audio/mpeg">Il tuo browser non supporta l'audio.</audio>`;
                     }
                     const audioElement = slot.querySelector('audio');
                     if (audioElement) {
-                        audioElement.play().catch(e => console.log("Autoplay gestito:", e));
-                        document.getElementById('walkmanUnit').classList.add('is-playing');
+                        activeAudioEl = audioElement;
+                        activeBeatNum = beatNum;
+                        activeTrackTitle = titleText;
+                        bindAudioEvents(audioElement, beatNum, titleText);
+                        audioElement.play().then(() => {
+                            document.getElementById('walkmanUnit').classList.add('is-playing');
+                            refreshNowPlayingTicker();
+                        }).catch(() => {
+                            refreshNowPlayingTicker();
+                        });
                     }
                 } else if (!slot.hasChildNodes()) {
                     slot.innerHTML = `<span class="sc-empty-msg">EMPTY TAPE // NO TRACK</span>`;
@@ -1387,6 +1529,31 @@ Basement Instagram: la_tana_di_zedjay</div>
                 closeAllTapes();
             }
         });
+
+        /* PULSANTE DOWNLOAD CON PASSWORD A 4 CIFRE (9876) */
+        const DOWNLOAD_PIN = '9876';
+        const downloadPackBtn = document.getElementById('downloadPackBtn');
+
+        if (downloadPackBtn) {
+            downloadPackBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const enteredPin = window.prompt('Inserisci la password a 4 cifre per scaricare:');
+                if (enteredPin === null) return;
+
+                if (enteredPin.trim() === DOWNLOAD_PIN) {
+                    const url = downloadPackBtn.getAttribute('data-download-url');
+                    const fileName = downloadPackBtn.getAttribute('data-download-name') || '';
+                    const link = document.createElement('a');
+                    link.href = url;
+                    if (fileName) link.setAttribute('download', fileName);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    window.alert('Password errata.');
+                }
+            });
+        }
 
         /* GESTIONE MODALE READ ME */
         const readmeModal = document.getElementById('readmeModal');
@@ -1479,7 +1646,7 @@ Basement Instagram: la_tana_di_zedjay</div>
 
         /* Attivazione fullscreen al primo tocco/click sulla pagina (permesso dai browser) */
         let initialFullscreenTried = false;
-        function tryInitialFullscreen(e) {
+        function tryInitialFullscreen() {
             if (initialFullscreenTried) return;
             initialFullscreenTried = true;
             if (!getFullscreenElement()) {

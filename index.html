@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>ZEDJAY BEATZ // Awesome Beats Vol.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,16 +17,20 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            min-height: 100vh;
             background-color: #050505;
+        }
+
+        body {
             color: #ffffff;
             font-family: 'Courier New', Courier, monospace;
-            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 36px 20px 24px;
+            padding: 26px 20px 22px;
             overflow-x: hidden;
             position: relative;
         }
@@ -76,7 +82,7 @@
             margin: auto 0;
         }
 
-        /* COLONNA SINISTRA: WALKMAN + BARRA SOCIAL */
+        /* COLONNA SINISTRA: SCRITTA + WALKMAN + OROLOGIO + PULSANTI */
         .left-column {
             display: flex;
             flex-direction: column;
@@ -87,13 +93,28 @@
             z-index: 15;
         }
 
+        /* SCRITTA SOPRA IL WALKMAN */
+        .walkman-top-prompt {
+            width: 200px;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            line-height: 1.35;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+            margin-bottom: 6px;
+            user-select: none;
+        }
+
         /* =========================================
            WALKMAN GRIGIO CON CASSETTA VERTICALE
            ========================================= */
         .walkman-stage {
             position: relative;
             width: 310px;
-            height: 490px;
+            height: 452px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -104,7 +125,7 @@
 
         .headphone-band {
             position: absolute;
-            top: 12px;
+            top: 8px;
             width: 290px;
             height: 360px;
             border: 4px solid #b8bec4;
@@ -116,7 +137,7 @@
 
         .jack-cable {
             position: absolute;
-            top: 32px;
+            top: 28px;
             left: 102px;
             width: 100px;
             height: 75px;
@@ -129,7 +150,7 @@
 
         .jack-plug {
             position: absolute;
-            top: 86px;
+            top: 82px;
             left: 198px;
             width: 13px;
             height: 28px;
@@ -140,7 +161,7 @@
 
         .earpad {
             position: absolute;
-            bottom: 58px;
+            bottom: 42px;
             width: 56px;
             height: 90px;
             border-radius: 30px;
@@ -155,7 +176,7 @@
         .side-buttons {
             position: absolute;
             left: 42px;
-            top: 132px;
+            top: 124px;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -176,7 +197,7 @@
             position: relative;
             width: 200px;
             height: 345px;
-            margin-top: 52px;
+            margin-top: 44px;
             background: linear-gradient(135deg, #8d9399 0%, #6c7278 45%, #54595e 100%);
             border-radius: 6px;
             border-top: 2px solid #cfd4d9;
@@ -455,58 +476,107 @@
         }
 
         /* =========================================
-           BARRA 7 ICONE POP ANNI '90 MONOCROMATICHE
+           OROLOGIO DIGITALE AM/PM (LARGO QUANTO IL CORPO DEL WALKMAN = 200px)
            ========================================= */
-        .pop90-social-bar {
-            width: 100%;
+        .digital-clock-box {
+            width: 200px;
+            height: 28px;
+            margin-top: 6px;
+            background: #0d0e10;
+            border: 2px solid #d5dade;
+            border-radius: 4px;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.95), 2px 2px 0px #8d9399;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 5px;
-            margin-top: 10px;
-            padding: 0 2px;
+            justify-content: center;
+            gap: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #ffffff;
+            font-weight: 900;
+            letter-spacing: 1.1px;
+            user-select: none;
         }
 
-        .pop90-icon-btn {
-            flex: 1 1 0;
-            aspect-ratio: 1 / 1;
+        .clock-time {
+            font-size: 0.78rem;
+            color: #ffffff;
+        }
+
+        .clock-ampm {
+            font-size: 0.64rem;
+            color: #ffffff;
+            border-left: 1px solid rgba(255, 255, 255, 0.35);
+            padding-left: 6px;
+        }
+
+        /* =========================================
+           GRIGLIA 4x2 DI 8 PULSANTI STILE CASSETTA
+           ========================================= */
+        .tape-buttons-grid {
+            width: 200px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .cassette-key-btn {
+            position: relative;
+            height: 28px;
             min-width: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            color: #e6e9ec;
-            background: #141619;
-            border: 2px solid #d5dade;
-            border-radius: 5px;
-            box-shadow: 3px 3px 0px #8d9399, 0 6px 14px rgba(0, 0, 0, 0.85);
-            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
-            position: relative;
+            color: #ffffff;
+            background: linear-gradient(180deg, #2a2d32 0%, #141619 100%);
+            border-top: 2px solid rgba(255, 255, 255, 0.42);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+            border-left: 3px solid rgba(255, 255, 255, 0.35);
+            border-right: 3px solid rgba(255, 255, 255, 0.35);
+            border-radius: 3px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.46rem;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 2px;
             cursor: pointer;
-            font-family: inherit;
+            transition: transform 0.12s ease, filter 0.12s ease;
         }
 
-        .pop90-icon-btn svg {
-            width: 60%;
-            height: 60%;
-            fill: currentColor;
-            display: block;
+        .cassette-key-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(0, 0, 0, 0.28) 100%);
+            pointer-events: none;
         }
 
-        .pop90-icon-btn:hover,
-        .pop90-icon-btn:focus-visible {
-            background: #e5b812;
-            color: #0b0c0e;
-            border-color: #ffffff;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px #ffffff, 0 8px 18px rgba(0, 0, 0, 0.95);
+        .cassette-key-btn:hover,
+        .cassette-key-btn:focus-visible {
+            filter: brightness(1.18);
+            transform: translateY(-1px);
             outline: none;
         }
 
-        .pop90-icon-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px #8d9399;
+        .cassette-key-btn:active {
+            transform: translateY(1px);
         }
+
+        /* Palette coerente con i dorsi delle cassette */
+        .ck-01 { background: #141414; color: #e5b812; border-left-color: #e5b812; }
+        .ck-02 { background: linear-gradient(180deg, #3a3a3a 0%, #1f1f1f 100%); color: #e0e0e0; }
+        .ck-03 { background: #1d78a8; color: #ffffff; }
+        .ck-04 { background: #e8e6df; color: #111111; }
+        .ck-05 { background: #683085; color: #ffffff; }
+        .ck-06 { background: #d9ccb4; color: #222222; }
+        .ck-07 { background: #d93872; color: #f0c419; }
+        .ck-08 { background: #b83223; color: #f4e8d1; }
 
         /* =========================================
            MODAL READ ME / INFORMAZIONI SUI BEAT
@@ -786,14 +856,19 @@
                 width: calc(310px * 0.78);
                 max-width: 100%;
             }
+            .walkman-top-prompt {
+                width: calc(200px * 0.78);
+                font-size: 0.62rem;
+                margin-bottom: 2px;
+            }
             .walkman-stage {
-                height: 382px;
+                height: 353px;
                 transform: scale(0.78);
                 transform-origin: top center;
             }
-            .pop90-social-bar {
-                margin-top: 4px;
-                gap: 4px;
+            .digital-clock-box,
+            .tape-buttons-grid {
+                width: calc(200px * 0.78);
             }
             .tape-stack {
                 max-width: 100%;
@@ -950,8 +1025,10 @@
 
     <div class="stage-wrapper">
 
-        <!-- COLONNA SINISTRA: WALKMAN + 7 ICONE POP ANNI '90 -->
+        <!-- COLONNA SINISTRA: SCRITTA + WALKMAN + OROLOGIO AM/PM + 8 PULSANTI CASSETTA -->
         <div class="left-column">
+            <p class="walkman-top-prompt">Fai tap sulla cassetta del beat che vuoi ascoltare e premi play</p>
+
             <!-- WALKMAN GRIGIO CON CASSETTA VERTICALE ROTANTE -->
             <div class="walkman-stage" id="walkmanUnit">
                 <div class="headphone-band"></div>
@@ -1012,56 +1089,23 @@
                 </div>
             </div>
 
-            <!-- 7 ICONE MONOCROMATICHE POP ANNI '90 (GIUSTIFICATE SOTTO IL WALKMAN) -->
-            <nav class="pop90-social-bar" aria-label="Collegamenti social, contatti e informazioni">
-                <!-- 1. Instagram -->
-                <a class="pop90-icon-btn" href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram (@zamakazedjay)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
-                    </svg>
-                </a>
+            <!-- OROLOGIO DIGITALE AM/PM (LARGO QUANTO IL CORPO DEL WALKMAN) -->
+            <div class="digital-clock-box" id="digitalClock" aria-label="Orologio digitale AM PM">
+                <span class="clock-time" id="clockTime">--:--:--</span>
+                <span class="clock-ampm" id="clockAmPm">AM</span>
+            </div>
 
-                <!-- 2. YouTube -->
-                <a class="pop90-icon-btn" href="https://www.youtube.com/@zamakazedjay" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube (@zamakazedjay)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/>
-                    </svg>
-                </a>
+            <!-- 8 PULSANTI TESTUALI STILE CASSETTA (4 SOPRA + 4 SOTTO) -->
+            <nav class="tape-buttons-grid" aria-label="Collegamenti social, contatti, informazioni e download">
+                <a class="cassette-key-btn ck-01" href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" title="Instagram (@zamakazedjay)">INSTA</a>
+                <a class="cassette-key-btn ck-02" href="https://www.youtube.com/@zamakazedjay" target="_blank" rel="noopener noreferrer" title="YouTube (@zamakazedjay)">YOUTUBE</a>
+                <a class="cassette-key-btn ck-03" href="https://wa.me/393806815558" target="_blank" rel="noopener noreferrer" title="WhatsApp (+39 3806815558)">WHATS</a>
+                <a class="cassette-key-btn ck-04" href="https://soundcloud.com/zedjaybeats" target="_blank" rel="noopener noreferrer" title="SoundCloud (soundcloud.com/zedjaybeats)">SNDCLD</a>
 
-                <!-- 3. WhatsApp -->
-                <a class="pop90-icon-btn" href="https://wa.me/393806815558" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (+39 3806815558)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.19-4.94-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
-                    </svg>
-                </a>
-
-                <!-- 4. SoundCloud -->
-                <a class="pop90-icon-btn" href="https://soundcloud.com/zedjaybeats" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud (soundcloud.com/zedjaybeats)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M17.5 11.2c-.3 0-.6.05-.9.14A4.7 4.7 0 0 0 12 7.2c-.3 0-.6.03-.9.08v9.72h6.4a2.9 2.9 0 0 0 0-5.8zM9.8 8.3c-.2.1-.4.25-.5.42v8.28h.5V8.3zm-1.8 1.5c-.2.2-.4.45-.5.72v6.48h.5V9.8zm-1.8 1.9c-.2.25-.35.55-.45.88v4.72h.45V11.7zm-1.7 1.7c-.15.3-.25.6-.3.92v2.68h.3V13.4zm-1.5 1.6c-.1.25-.15.5-.15.77v1.23h.15V15z"/>
-                    </svg>
-                </a>
-
-                <!-- 5. Facebook -->
-                <a class="pop90-icon-btn" href="https://www.facebook.com/share/16bFQh1QqJF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
-                    </svg>
-                </a>
-
-                <!-- 6. Email -->
-                <a class="pop90-icon-btn" href="mailto:zammacco8@gmail.com" aria-label="Email" title="Email (zammacco8@gmail.com)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm16 3.2-8 5-8-5V18h16V7.2zM12 10.3l8-5H4l8 5z"/>
-                    </svg>
-                </a>
-
-                <!-- 7. Libro / Read Me -->
-                <button type="button" class="pop90-icon-btn" id="openReadmeBtn" aria-label="Informazioni sui beat (Read Me)" title="Read Me // Info sui Beat">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M21 4H15a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21V4zm-10 3a3 3 0 0 0-3-3H3v12.5h6.5A2.5 2.5 0 0 1 12 19V7zm10 11.5h-6.5a1 1 0 0 0-1 1V20H21v-1.5zm-10.5 0H3V20h7.5v-.5a1 1 0 0 0-1-1z"/>
-                    </svg>
-                </button>
+                <a class="cassette-key-btn ck-05" href="https://www.facebook.com/share/16bFQh1QqJF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook">FB</a>
+                <a class="cassette-key-btn ck-06" href="mailto:zammacco8@gmail.com" title="Email (zammacco8@gmail.com)">MAIL</a>
+                <button type="button" class="cassette-key-btn ck-07" id="openReadmeBtn" title="Read Me // Info sui Beat">INFO</button>
+                <a class="cassette-key-btn ck-08" href="download/Zedjay_Beatz_Vol1.zip" download="Zedjay_Beatz_Vol1.zip" title="Scarica file dalla cartella download/ su GitHub">DL PACK</a>
             </nav>
         </div>
 
@@ -1275,6 +1319,26 @@ Basement Instagram: la_tana_di_zedjay</div>
     </footer>
 
     <script>
+        /* OROLOGIO DIGITALE 12H AM/PM */
+        function updateDigitalClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            const hh = String(hours).padStart(2, '0');
+
+            const timeEl = document.getElementById('clockTime');
+            const ampmEl = document.getElementById('clockAmPm');
+            if (timeEl) timeEl.textContent = `${hh}:${minutes}:${seconds}`;
+            if (ampmEl) ampmEl.textContent = ampm;
+        }
+        updateDigitalClock();
+        setInterval(updateDigitalClock, 1000);
+
+        /* GESTIONE CASSETTE E AUDIO */
         function closeAllTapes() {
             document.querySelectorAll('audio').forEach(audio => {
                 audio.pause();
@@ -1324,7 +1388,7 @@ Basement Instagram: la_tana_di_zedjay</div>
             }
         });
 
-        /* GESTIONE MODALE READ ME (PULSANTE LIBRO) */
+        /* GESTIONE MODALE READ ME */
         const readmeModal = document.getElementById('readmeModal');
         const openReadmeBtn = document.getElementById('openReadmeBtn');
         const closeReadmeBtn = document.getElementById('closeReadmeBtn');
@@ -1364,6 +1428,87 @@ Basement Instagram: la_tana_di_zedjay</div>
                 closeReadmeModal();
             }
         });
+
+        /* SCHERMO INTERO (FULLSCREEN) CON DOPPIO TAP / DOPPIO CLICK */
+        function getFullscreenElement() {
+            return document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.mozFullScreenElement ||
+                document.msFullscreenElement ||
+                null;
+        }
+
+        function requestPageFullscreen() {
+            const el = document.documentElement;
+            if (el.requestFullscreen) {
+                return el.requestFullscreen().catch(() => {});
+            } else if (el.webkitRequestFullscreen) {
+                return el.webkitRequestFullscreen();
+            } else if (el.mozRequestFullScreen) {
+                return el.mozRequestFullScreen();
+            } else if (el.msRequestFullscreen) {
+                return el.msRequestFullscreen();
+            }
+        }
+
+        function exitPageFullscreen() {
+            if (document.exitFullscreen) {
+                return document.exitFullscreen().catch(() => {});
+            } else if (document.webkitExitFullscreen) {
+                return document.webkitExitFullscreen();
+            } else if (document.mozCancelFullScreen) {
+                return document.mozCancelFullScreen();
+            } else if (document.msExitFullscreen) {
+                return document.msExitFullscreen();
+            }
+        }
+
+        function toggleFullscreenMode() {
+            if (getFullscreenElement()) {
+                exitPageFullscreen();
+            } else {
+                requestPageFullscreen();
+            }
+        }
+
+        function isInteractiveTarget(target) {
+            return Boolean(
+                target.closest('a, button, audio, .cassette-spine, .tape-drawer, .readme-modal-card')
+            );
+        }
+
+        /* Attivazione fullscreen al primo tocco/click sulla pagina (permesso dai browser) */
+        let initialFullscreenTried = false;
+        function tryInitialFullscreen(e) {
+            if (initialFullscreenTried) return;
+            initialFullscreenTried = true;
+            if (!getFullscreenElement()) {
+                requestPageFullscreen();
+            }
+        }
+        document.addEventListener('pointerdown', tryInitialFullscreen, { once: true });
+
+        /* Doppio click su PC */
+        document.addEventListener('dblclick', function(e) {
+            if (isInteractiveTarget(e.target)) return;
+            toggleFullscreenMode();
+        });
+
+        /* Doppio tap su Smartphone */
+        let lastTapTime = 0;
+        document.addEventListener('touchend', function(e) {
+            if (isInteractiveTarget(e.target)) return;
+            if (e.touches.length > 0 || e.changedTouches.length !== 1) return;
+
+            const now = Date.now();
+            if (now - lastTapTime < 320) {
+                e.preventDefault();
+                toggleFullscreenMode();
+                lastTapTime = 0;
+            } else {
+                lastTapTime = now;
+            }
+        }, { passive: false });
     </script>
 
 </body>

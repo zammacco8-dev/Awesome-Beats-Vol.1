@@ -1169,7 +1169,7 @@
             </div>
 
             <!-- 8 PULSANTI TESTUALI STILE CASSETTA (4 SOPRA + 4 SOTTO) -->
-            <nav class="tape-buttons-grid" aria-label="Collegamenti social, contatti, informazioni e download">
+            <nav class="tape-buttons-grid" aria-label="Collegamenti social, contatti, informazioni e press kit">
                 <a class="cassette-key-btn ck-01" href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" title="Instagram (@zamakazedjay)">INSTA</a>
                 <a class="cassette-key-btn ck-02" href="https://www.youtube.com/@zamakazedjay" target="_blank" rel="noopener noreferrer" title="YouTube (@zamakazedjay)">YOUTUBE</a>
                 <a class="cassette-key-btn ck-03" href="https://wa.me/393806815558" target="_blank" rel="noopener noreferrer" title="WhatsApp (+39 3806815558)">WHATS</a>
@@ -1178,7 +1178,7 @@
                 <a class="cassette-key-btn ck-05" href="https://www.facebook.com/share/16bFQh1QqJF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook">FB</a>
                 <a class="cassette-key-btn ck-06" href="mailto:zammacco8@gmail.com" title="Email (zammacco8@gmail.com)">MAIL</a>
                 <button type="button" class="cassette-key-btn ck-07" id="openReadmeBtn" title="Read Me // Info sui Beat">INFO</button>
-                <button type="button" class="cassette-key-btn ck-08" id="downloadPackBtn" data-download-url="download/Zedjay_Beatz_Vol1.zip" data-download-name="Zedjay_Beatz_Vol1.zip" title="Scarica file dalla cartella download/ su GitHub">DL PACK</button>
+                <button type="button" class="cassette-key-btn ck-08" id="pressKitBtn" data-drive-url="https://drive.google.com/drive/folders/INSERISCI_ID_CARTELLA_DRIVE" title="Apri ZEDJAY PRESS KIT su Google Drive (protetto da PIN)">PRESS KIT</button>
             </nav>
         </div>
 
@@ -1530,25 +1530,26 @@ Basement Instagram: la_tana_di_zedjay</div>
             }
         });
 
-        /* PULSANTE DOWNLOAD CON PASSWORD A 4 CIFRE (9876) */
-        const DOWNLOAD_PIN = '9876';
-        const downloadPackBtn = document.getElementById('downloadPackBtn');
+        /* PULSANTE ZEDJAY PRESS KIT SU DRIVE CON PASSWORD A 4 CIFRE (9876) */
+        const PRESS_KIT_PIN = '9876';
+        const pressKitBtn = document.getElementById('pressKitBtn');
 
-        if (downloadPackBtn) {
-            downloadPackBtn.addEventListener('click', function(e) {
+        if (pressKitBtn) {
+            pressKitBtn.addEventListener('click', function(e) {
                 e.stopPropagation();
-                const enteredPin = window.prompt('Inserisci la password a 4 cifre per scaricare:');
+                const enteredPin = window.prompt('Inserisci la password a 4 cifre per aprire ZEDJAY PRESS KIT:');
                 if (enteredPin === null) return;
 
-                if (enteredPin.trim() === DOWNLOAD_PIN) {
-                    const url = downloadPackBtn.getAttribute('data-download-url');
-                    const fileName = downloadPackBtn.getAttribute('data-download-name') || '';
-                    const link = document.createElement('a');
-                    link.href = url;
-                    if (fileName) link.setAttribute('download', fileName);
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
+                if (enteredPin.trim() === PRESS_KIT_PIN) {
+                    const driveUrl = (pressKitBtn.getAttribute('data-drive-url') || '').trim();
+                    if (driveUrl && /^https:\/\//i.test(driveUrl) && !driveUrl.includes('INSERISCI_ID_CARTELLA_DRIVE')) {
+                        const newWin = window.open(driveUrl, '_blank', 'noopener,noreferrer');
+                        if (!newWin) {
+                            window.location.assign(driveUrl);
+                        }
+                    } else {
+                        window.alert('Inserisci il tuo link Google Drive reale in data-drive-url del pulsante PRESS KIT.');
+                    }
                 } else {
                     window.alert('Password errata.');
                 }

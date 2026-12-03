@@ -570,74 +570,103 @@
             }
         }
 
-        /* =========================================
-           GRIGLIA 4x2 DI 8 PULSANTI STILE CASSETTA
-           ========================================= */
-        .tape-buttons-grid {
+        /* POST-IT INTERATTIVO SOTTO L'OROLOGIO */
+        .note-flipper {
             width: 200px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
-            margin-top: 6px;
+            height: 112px;
+            margin-top: 12px;
+            perspective: 900px;
+            cursor: pointer;
+            outline: none;
         }
-
-        .cassette-key-btn {
+        .note-flipper:focus-visible { outline: 2px dashed #e5b812; outline-offset: 7px; }
+        .note-inner {
             position: relative;
-            height: 28px;
-            min-width: 0;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 650ms cubic-bezier(.2,.75,.25,1);
+        }
+        .note-flipper.is-flipped .note-inner { transform: rotateY(180deg); }
+        .note-face {
+            position: absolute;
+            inset: 0;
             display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 18px 12px 12px;
+            color: #242018;
+            background:
+                repeating-linear-gradient(0deg, rgba(90,70,30,.025) 0 1px, transparent 1px 4px),
+                linear-gradient(145deg, #fff5c9, #e9d99d);
+            box-shadow: 2px 7px 12px rgba(0,0,0,.58), inset 0 0 18px rgba(120,90,35,.12);
+            backface-visibility: hidden;
+            transform: rotate(-2deg);
+            clip-path: polygon(1% 2%, 98% 0, 100% 97%, 3% 100%);
+            font-family: 'Caveat', cursive;
+            text-align: center;
+        }
+        .note-back { transform: rotateY(180deg) rotate(2deg); background: linear-gradient(145deg,#f6efdb,#d9cfb4); }
+        .note-pin {
+            position: absolute;
+            z-index: 3;
+            top: -9px;
+            left: 50%;
+            width: 17px;
+            height: 17px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #fff 0 8%, #d7d7d7 10%, #777 42%, #292929 72%, #111 100%);
+            box-shadow: 1px 3px 4px rgba(0,0,0,.7);
+        }
+        .note-face strong { font-size: 1.65rem; line-height: 1; letter-spacing: .5px; }
+        .note-face small { font: 700 .48rem 'Courier New', monospace; letter-spacing: 1px; opacity: .7; }
+        .note-action {
+            border: 0; border-bottom: 1px solid rgba(36,32,24,.55);
+            background: transparent; color: inherit; padding: 2px 8px;
+            font: 700 .7rem 'Courier New', monospace; letter-spacing: 1px;
+            cursor: pointer;
+        }
+        .note-action:hover { color: #8a5700; }
+        .social-links {
+            width: min(100%, 430px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin: 28px auto 0;
+            position: relative;
+            z-index: 3;
+        }
+        .social-links a {
+            color: #fff;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            color: #ffffff;
-            background: linear-gradient(180deg, #2a2d32 0%, #141619 100%);
-            border-top: 2px solid rgba(255, 255, 255, 0.42);
-            border-bottom: 2px solid rgba(255, 255, 255, 0.25);
-            border-left: 3px solid rgba(255, 255, 255, 0.35);
-            border-right: 3px solid rgba(255, 255, 255, 0.35);
-            border-radius: 3px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.46rem;
-            font-weight: 900;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            padding: 0 2px;
-            cursor: pointer;
-            transition: transform 0.12s ease, filter 0.12s ease;
+            line-height: 1;
+            padding: 3px;
+            opacity: .78;
+            transition: opacity .2s, transform .2s;
         }
-
-        .cassette-key-btn::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(0, 0, 0, 0.28) 100%);
-            pointer-events: none;
+        .social-links a svg {
+            display: block;
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
-
-        .cassette-key-btn:hover,
-        .cassette-key-btn:focus-visible {
-            filter: brightness(1.18);
-            transform: translateY(-1px);
-            outline: none;
+        .social-links a:hover, .social-links a:focus-visible {
+            opacity: 1; transform: translateY(-2px); outline: none;
         }
-
-        .cassette-key-btn:active {
-            transform: translateY(1px);
-        }
-
-        /* Palette coerente con i dorsi delle cassette */
-.ck-01 { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); color: #ffffff; border-left-color: #f58529; } /* INSTA */
-.ck-02 { background: #ff0000; color: #ffffff; border-left-color: #ff0000; } /* YOUTUBE */
-.ck-03 { background: #25d366; color: #ffffff; border-left-color: #25d366; } /* WHATS */
-.ck-04 { background: #ff5500; color: #ffffff; border-left-color: #ff5500; } /* SNDCLD */
-.ck-05 { background: #1877f2; color: #ffffff; border-left-color: #1877f2; } /* FB */
-.ck-06 { background: #e8e6df; color: #111111; border-left-color: #e8e6df; } /* MAIL */
-.ck-07 { background: #e5b812; color: #111111; border-left-color: #e5b812; } /* INFO */
-.ck-08 { background: #141414; color: #e5b812; border-left-color: #e5b812; } /* PRESS KIT */
+        .social-links a .icon-fill { fill: currentColor; stroke: none; }
+        .social-links .mail-icon svg { width: 18px; height: 18px; }
 
         /* =========================================
            MODAL READ ME / INFORMAZIONI SUI BEAT
@@ -930,9 +959,11 @@
             .digital-clock-box,
             .between-logo,
             .now-playing-ticker,
-            .tape-buttons-grid {
+            .note-flipper {
                 width: calc(200px * 0.78);
             }
+            .note-flipper { height: 106px; }
+            .social-links { margin-top: 22px; gap: 19px; }
             .clock-time {
                 font-size: 0.82rem;
             }
@@ -1082,18 +1113,24 @@
                 <span class="now-playing-marquee" id="nowPlayingMarquee"></span>
             </div>
 
-            <!-- 8 PULSANTI TESTUALI STILE CASSETTA (4 SOPRA + 4 SOTTO) -->
-            <nav class="tape-buttons-grid" aria-label="Collegamenti social, contatti, informazioni e press kit">
-                <a class="cassette-key-btn ck-01" href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" title="Instagram (@zamakazedjay)">INSTA</a>
-                <a class="cassette-key-btn ck-02" href="https://www.youtube.com/@zamakazedjay" target="_blank" rel="noopener noreferrer" title="YouTube (@zamakazedjay)">YOUTUBE</a>
-                <a class="cassette-key-btn ck-03" href="https://wa.me/393806815558" target="_blank" rel="noopener noreferrer" title="WhatsApp (+39 3806815558)">WHATS</a>
-                <a class="cassette-key-btn ck-04" href="https://soundcloud.com/zedjaybeats" target="_blank" rel="noopener noreferrer" title="SoundCloud (soundcloud.com/zedjaybeats)">SNDCLD</a>
-
-                <a class="cassette-key-btn ck-05" href="https://www.facebook.com/share/16bFQh1QqJF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook">FB</a>
-                <a class="cassette-key-btn ck-06" href="mailto:zammacco8@gmail.com" title="Email (zammacco8@gmail.com)">MAIL</a>
-                <button type="button" class="cassette-key-btn ck-07" id="openReadmeBtn" title="Read Me // Info sui Beat">README</button>
-                <button type="button" class="cassette-key-btn ck-08" id="pressKitBtn" data-drive-url="pressKitBtn" title="https://drive.google.com/file/d/1H7G5lVRTfNyJe7aKGzOnNQyRagqrMD8W/view?usp=drive_link">PK</button>
-            </nav>
+            <!-- POST-IT A DUE FACCIATE: LEGGIMI / PROVA -->
+            <div class="note-flipper" id="noteFlipper" role="button" tabindex="0"
+                 aria-label="Post-it sfogliabile: Leggimi e Prova" aria-pressed="false">
+                <div class="note-pin" aria-hidden="true"></div>
+                <div class="note-inner">
+                    <section class="note-face note-front">
+                        <strong>LEGGIMI</strong>
+                        <small>INFO SUI BEAT · LATO 1</small>
+                        <button type="button" class="note-action" id="openReadmeBtn">APRI IL FOGLIETTO</button>
+                    </section>
+                    <section class="note-face note-back">
+                        <strong>PROVA</strong>
+                        <small>PRESS KIT · LATO 2</small>
+                        <button type="button" class="note-action" id="pressKitBtn"
+                                data-drive-url="https://drive.google.com/file/d/1H7G5lVRTfNyJe7aKGzOnNQyRagqrMD8W/view?usp=drive_link">APRI / DOWNLOAD</button>
+                    </section>
+                </div>
+            </div>
         </div>
 
         <!-- PILA DI CASSETTE (Collegate ai file audio/beat-XX.mp3) -->
@@ -1267,6 +1304,28 @@
         </div>
 
     </div>
+
+    <!-- SOCIAL: ICONE ORIGINALI IN SVG, BIANCHE E MONOCROMATICHE -->
+    <nav class="social-links" aria-label="Collegamenti social e contatti">
+        <a href="https://www.instagram.com/zamakazedjay/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle class="icon-fill" cx="17.8" cy="6.4" r="1.15"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@zamakazedjay" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.2a2.8 2.8 0 0 0-2-2C18.2 4.7 12 4.7 12 4.7s-6.2 0-8 .5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.5 12 29 29 0 0 0 2 16.8a2.8 2.8 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.8 29 29 0 0 0-.5-4.8Z"/><path class="icon-fill" d="m10 15.5 5.2-3.5L10 8.5z"/></svg>
+        </a>
+        <a href="https://wa.me/393806815558" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"/><path d="M8.4 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.9c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.6 1 1.4 1.8 2.5 2.3.3.1.5.1.7-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.3.7-2 .5-1-.2-2.2-.8-3.4-1.8-1-.8-1.8-1.9-2.3-3-.5-1-.7-2-.4-2.7Z"/></svg>
+        </a>
+        <a href="https://soundcloud.com/zedjaybeats" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v5M6 11v7M9 9v9M12 8v10"/><path d="M12 17.5h8.1a2.4 2.4 0 0 0 .2-4.8 5.1 5.1 0 0 0-9.2-2.1"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/16bFQh1QqJF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-fill" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.5V13h2.8v8z"/></svg>
+        </a>
+        <a class="mail-icon" href="mailto:zammacco8@gmail.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.8"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+    </nav>
 
     <!-- FINESTRA READ ME / INFORMAZIONI SUI BEAT -->
     <div class="readme-modal-backdrop" id="readmeModal" role="dialog" aria-modal="true" aria-labelledby="readmeModalTitle">
@@ -1468,6 +1527,26 @@ Basement Instagram: la_tana_di_zedjay</div>
                 closeAllTapes();
             }
         });
+
+        /* POST-IT: TAP PER SFOGLIARE LE DUE FACCIATE */
+        const noteFlipper = document.getElementById('noteFlipper');
+        function flipNote() {
+            if (!noteFlipper) return;
+            const flipped = noteFlipper.classList.toggle('is-flipped');
+            noteFlipper.setAttribute('aria-pressed', String(flipped));
+        }
+        if (noteFlipper) {
+            noteFlipper.addEventListener('click', function(e) {
+                if (e.target.closest('.note-action')) return;
+                flipNote();
+            });
+            noteFlipper.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    flipNote();
+                }
+            });
+        }
 
         /* PULSANTE ZEDJAY PRESS KIT SU DRIVE CON PASSWORD A 4 CIFRE (9876) */
         const PRESS_KIT_PIN = '9876';
